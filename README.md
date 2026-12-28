@@ -29,4 +29,6 @@ Skeleton only. Nothing built yet.
 
 ## Ownership
 
-Private repo owned by the OMAX Dictionary GitHub account.
+Public repo owned by the OMAX games GitHub account (`omaxgames`, github.com/omaxgames/omax-game).
+
+No keys, tokens or credentials belong in this repo. Push credentials live outside the code.

@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.translation
+
+# Exports
+/build/
+/export/
+*.apk
+*.aab
+*.pck
+*.zip
+
+# OS junk
+.DS_Store
+Thumbs.db

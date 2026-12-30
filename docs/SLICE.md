@@ -58,3 +58,16 @@ upload of it.
     tools/deploy_gh_pages.sh /tmp/pwa https://<token>@github.com/omaxgames/omax-game.git
 
 publishes the built site to the repo's `gh-pages` branch.
+
+## Where it is hosted
+
+Live at https://omax-game.web.app (Firebase Hosting, project `omax-game`, default
+site). Install it from Chrome's menu (Install app) to run it standalone.
+
+    python3 tools/build_web.py <godot-binary> build/web
+    cd deploy && firebase deploy --only hosting --project omax-game
+
+`deploy/firebase.json` pins the wasm and pck content types and keeps index.html
+and the service worker out of the cache, so a redeploy never serves a stale
+shell against a new wasm. The deploy needs a Firebase credential; none belongs
+in this repo.

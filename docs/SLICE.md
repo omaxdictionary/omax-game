@@ -40,3 +40,21 @@ AI, destruction, missions, voice, any art beyond primitives.
 - The screenshots come from the mobile renderer running on a software Vulkan
   driver, so the frame counter in them (7 fps) says nothing about a real device.
 - Buildings have no interiors and the car has no wheels collision or damage.
+
+## Web / PWA build
+
+    python3 tools/build_web.py /path/to/godot /tmp/pwa
+
+Exports the Web preset and post-processes it into an installable PWA: manifest
+with 192/512/maskable icons, standalone landscape display, theme colour, and
+Godot's service worker for offline re-open. Serve the output directory over
+HTTPS (a service worker needs a secure context); `python3 -m http.server` on
+localhost is enough to test it.
+
+Host limits worth knowing: index.wasm is ~38 MB uncompressed, so hosts that cap
+individual files at 25 MB (Cloudflare Pages direct upload) reject a plain
+upload of it.
+
+    tools/deploy_gh_pages.sh /tmp/pwa https://<token>@github.com/omaxgames/omax-game.git
+
+publishes the built site to the repo's `gh-pages` branch.

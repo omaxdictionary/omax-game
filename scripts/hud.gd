@@ -71,10 +71,11 @@ func _ready() -> void:
 	_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_knob)
 
-	_add_button("RUN", Vector2(-170, -300), func(): pass)
-	_add_button("TAKE", Vector2(-170, -180), func(): interact_pressed.emit())
-	_add_button("CAR", Vector2(-320, -240), func(): enter_pressed.emit())
-	_add_button("GRID", Vector2(-320, -360), func(): grid_toggled.emit())
+	# 2x2 grid, bottom-right, with margins so nothing touches a screen edge
+	_add_button("RUN", Vector2(-190, -340), func(): pass)
+	_add_button("TAKE", Vector2(-190, -190), func(): interact_pressed.emit())
+	_add_button("CAR", Vector2(-340, -340), func(): enter_pressed.emit())
+	_add_button("GRID", Vector2(-340, -190), func(): grid_toggled.emit())
 
 func _add_button(text: String, offset: Vector2, cb: Callable) -> void:
 	var b := Button.new()
